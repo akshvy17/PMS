@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="summary">
+  <div>Total slots: <strong id="total">{{ total }}</strong></div>
+  <div>Occupied: <strong id="occupied">{{ occupied }}</strong></div>
+  <div>Empty: <strong id="empty">{{ empty }}</strong></div>
+</div>
+
+<section class="controls">
+  <div class="park-form">
+    <h3>Park a car</h3>
+    <label>Slot:
+      <select id="select-slot">
+        {% for s in slots %}
+          {% if s.status == 'empty' %}
+            <option value="{{ s.slot_number }}">Slot {{ s.slot_number }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </label>
+    <label>License plate:
+      <input id="input-plate" placeholder="KA01AA1234" />
+    </label>
+    <label>Car model:
+      <input id="input-model" placeholder="Sedan / Hatchback" />
+    </label>
+    <button id="btn-park">Park</button>
+  </div>
+
+  <div class="remove-form">
+    <h3>Remove a car</h3>
+    <label>By slot number:
+      <input id="remove-slot" type="number" min="1" placeholder="e.g. 3" />
+    </label>
+    <div class="or">OR</div>
+    <label>By license plate:
+      <input id="remove-plate" placeholder="KA01AA1234" />
+    </label>
+    <button id="btn-remove">Remove</button>
+  </div>
+</section>
+
+<section class="grid" id="slots-grid">
+  {% for s in slots %}
+  <div class="slot-card {{ 'occupied' if s.status == 'occupied' else 'empty' }}" data-slot="{{ s.slot_number }}">
+    <div class="slot-num">#{{ s.slot_number }}</div>
+    {% if s.status == 'occupied' %}
+      <div class="plate">{{ s.plate }}</div>
+      <div class="model">{{ s.car_model or '' }}</div>
+      <div class="time">Parked at: {{ s.parked_at }}</div>
+    {% else %}
+      <div class="empty-label">Empty</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}
