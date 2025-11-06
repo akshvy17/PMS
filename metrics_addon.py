@@ -1,4 +1,4 @@
-from metrics_addon import compute_advanced_metrics
+from PMS.metrics_addon import compute_advanced_metrics
 
 # metrics_addon.py
 import os

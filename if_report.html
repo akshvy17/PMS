@@ -1,0 +1,22 @@
+
+    <html>
+    <head>
+        <title>Information Flow (IF) Report</title>
+        <style>
+            body { font-family: Arial, sans-serif; background: #fafafa; margin: 20px; }
+            h1 { color: #333; }
+            table { border-collapse: collapse; width: 80%; margin: 20px 0; }
+            th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: center; }
+            th { background: #0078D7; color: white; }
+            tr:nth-child(even) { background: #f2f2f2; }
+        </style>
+    </head>
+    <body>
+        <h1>Information Flow (IF) Report - app.py</h1>
+        <table>
+            <tr><th>Function</th><th>Fan-In</th><th>Fan-Out</th><th>IF = (FanIn × FanOut)²</th></tr>
+    <tr><td>remove</td><td>0</td><td>2</td><td>0</td></tr><tr><td>get_slots</td><td>0</td><td>2</td><td>0</td></tr><tr><td>index</td><td>0</td><td>2</td><td>0</td></tr><tr><td>get_summary</td><td>2</td><td>2</td><td>16</td></tr><tr><td>park</td><td>0</td><td>2</td><td>0</td></tr>
+        </table>
+    </body>
+    </html>
+    

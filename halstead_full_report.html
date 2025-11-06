@@ -1,0 +1,32 @@
+
+    <html>
+    <head>
+        <title>Halstead Metrics Report</title>
+        <style>
+            body { font-family: Arial, sans-serif; background: #f7f9fc; margin: 20px; }
+            h1, h2 { color: #333; }
+            table { border-collapse: collapse; width: 80%; margin: 20px 0; }
+            th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: center; }
+            th { background: #0078D7; color: white; }
+            tr:nth-child(even) { background: #f2f2f2; }
+        </style>
+    </head>
+    <body>
+        <h1>Halstead Metrics Report - app.py</h1>
+        <h2>1. Operators and Operands Summary</h2>
+        <table>
+            <tr><th>Category</th><th>Symbol</th><th>Meaning</th><th>Count</th></tr>
+            <tr><td>Distinct Operators</td><td>η₁</td><td>Unique operators used in code</td><td>8</td></tr>
+            <tr><td>Distinct Operands</td><td>η₂</td><td>Unique operands used in code</td><td>47</td></tr>
+            <tr><td>Total Operators</td><td>N₁</td><td>Total occurrences of operators</td><td>67</td></tr>
+            <tr><td>Total Operands</td><td>N₂</td><td>Total occurrences of operands</td><td>168</td></tr>
+        </table>
+
+        <h2>2. Derived Halstead Calculations</h2>
+        <table>
+            <tr><th>Metric</th><th>Formula</th><th>Value</th><th>Interpretation</th></tr>
+    <tr><td>Program Length</td><td>N = N₁ + N₂</td><td>235</td><td>Total number of operators and operands</td></tr><tr><td>Program Vocabulary</td><td>η = η₁ + η₂</td><td>55</td><td>Unique operators and operands</td></tr><tr><td>Volume</td><td>V = N × log₂(η)</td><td>1358.62</td><td>Information content of the program</td></tr><tr><td>Difficulty</td><td>D = (η₁ / 2) × (N₂ / η₂)</td><td>14.298</td><td>Program complexity measure</td></tr><tr><td>Effort</td><td>E = D × V</td><td>19425.369</td><td>Programming effort required</td></tr><tr><td>Time</td><td>T = E / 18</td><td>1079.187</td><td>Estimated development time (seconds)</td></tr><tr><td>Bugs</td><td>B = V / 3000</td><td>0.452873</td><td>Estimated number of bugs</td></tr>
+        </table>
+    </body>
+    </html>
+    

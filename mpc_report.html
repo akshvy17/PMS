@@ -1,0 +1,27 @@
+
+    <html>
+    <head>
+        <title>MPC Coupling Report</title>
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            table { border-collapse: collapse; width: 80%; }
+            th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+            th { background-color: #4CAF50; color: white; }
+            tr:nth-child(even) { background-color: #f2f2f2; }
+        </style>
+    </head>
+    <body>
+        <h2>MPC Coupling Report for app1.py</h2>
+        <table>
+            <tr>
+                <th>Class/Module</th>
+                <th>Methods that call external methods</th>
+                <th>Unique external methods called</th>
+                <th>MPC Value</th>
+            </tr>
+    <tr><td>ParkingSlot</td><td>park_car, remove_car</td><td>datetime.now().strftime, datetime.now, self.history.append</td><td>3</td></tr><tr><td>ParkingSystemApp</td><td>__init__, index, park, remove, get_slots, run</td><td>data.get, slot.park_car, slot.remove_car, self.log.append, request.get_json, self.register_routes, datetime.now, app.route, self.parking_lot.find_slot, self.app.run, self.parking_lot.get_summary</td><td>11</td></tr>
+        </table>
+        <h3>Average MPC per class: 7.00</h3>
+    </body>
+    </html>
+    

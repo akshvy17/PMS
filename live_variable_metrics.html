@@ -1,0 +1,22 @@
+
+    <html>
+    <head>
+        <title>Live Variable Metrics Report</title>
+        <style>
+            body { font-family: Arial, sans-serif; background: #fafafa; margin: 20px; }
+            h1 { color: #333; }
+            table { border-collapse: collapse; width: 80%; margin: 20px 0; }
+            th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: center; }
+            th { background: #0078D7; color: white; }
+            tr:nth-child(even) { background: #f2f2f2; }
+        </style>
+    </head>
+    <body>
+        <h1>Live Variable Metrics Report - app.py</h1>
+        <table>
+            <tr><th>Metric</th><th>Formula</th><th>Value</th><th>Interpretation</th></tr>
+    <tr><td>Total Modules</td><td>Count of all functions</td><td>5</td><td>Number of independent modules/functions</td></tr><tr><td>Total Live Variables</td><td>Σ(variables in all modules)</td><td>11</td><td>Number of unique variables across all functions</td></tr><tr><td>Average Span Size</td><td>Σ(LiveTo - LiveFrom) / Total Live Variables</td><td>5.45</td><td>Average number of lines a variable remains live</td></tr><tr><td>Module Weakness</td><td>Average Span Size / Total Live Variables</td><td>0.495</td><td>Measures weakness in variable management within each module</td></tr><tr><td>Program Weakness</td><td>Module Weakness / Total Modules</td><td>0.099</td><td>Overall variable dependency and weakness across modules</td></tr>
+        </table>
+    </body>
+    </html>
+    
